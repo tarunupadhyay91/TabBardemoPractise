@@ -8,13 +8,13 @@
 import SwiftUI
 
 struct FavouriteView: View {
-    @StateObject var vmObj:SongVM
+    @ObservedObject var vmObj:SongVM
     var body: some View {
         ZStack {
             AppBackground()
 
-            List(vmObj.songArray) { item in
-                SongView(obj: item)
+            List(vmObj.favouriteSongs) { item in
+                SongView(obj: item, vmObj: vmObj)
                     .listRowBackground(Color.clear)
                     .listRowSeparator(.hidden)
             }

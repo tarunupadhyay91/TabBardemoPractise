@@ -9,10 +9,10 @@ import SwiftUI
 
 struct SongView: View {
     var obj:Song
-    @State private var imagename = "heart"
+    @ObservedObject var vmObj: SongVM
     var body: some View {
         HStack(spacing: 16) {
-            AsyncImage(url: URL(string: "")) { image in
+            AsyncImage(url: URL(string: obj.url)) { image in
                 image
                     .resizable()
                     .scaledToFit()
@@ -25,10 +25,10 @@ struct SongView: View {
             .clipShape(RoundedRectangle(cornerRadius: 10))
 
             VStack(alignment: .leading, spacing: 8) {
-                Text(obj.name)
+                Text(obj.title)
                     .font(.headline)
                     .foregroundStyle(.blue)
-                Text(obj.singerName)
+                Text(obj.title)
                     .font(.subheadline)
                     .foregroundStyle(.blue.opacity(0.7))
             }
@@ -36,13 +36,14 @@ struct SongView: View {
             Spacer(minLength: 0)
 
             Button {
-                imagename = "heart.fill"
+                vmObj.toggleFavourite(obj)
             } label: {
-                Image(systemName: $imagename.wrappedValue)
+                Image(systemName: vmObj.isFavourite(obj) ? "heart.fill" : "heart")
                     .resizable()
                     .frame(width: 20, height: 20)
                     .foregroundStyle(.pink)
             }
+            .accessibilityLabel(vmObj.isFavourite(obj) ? "Remove from favourites" : "Add to favourites")
         }
         .padding(12)
         .frame(maxWidth: .infinity, alignment: .leading)

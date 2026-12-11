@@ -11,7 +11,7 @@ import SwiftUI
 struct TabBardemoPractiseApp: App {
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            ContentView(delegate: networkManager())
         }
     }
 }

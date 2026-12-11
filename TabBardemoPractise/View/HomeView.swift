@@ -8,16 +8,18 @@
 import SwiftUI
 
 struct HomeView: View {
+    @ObservedObject var vmObj: SongVM
+
     var body: some View {
         ZStack {
             AppBackground()
 
-            Text("HomeView")
-                .foregroundStyle(.white)
+            List(vmObj.songArray) { item in
+                SongView(obj: item, vmObj: vmObj)
+                    .listRowBackground(Color.clear)
+                    .listRowSeparator(.hidden)
+            }
+            .scrollContentBackground(.hidden)
         }
     }
-}
-
-#Preview {
-    HomeView()
 }

@@ -28,6 +28,37 @@ final class TabBardemoPractiseTests: XCTestCase {
         // https://developer.apple.com/documentation/xctest
     }
 
+    @MainActor
+    func testTogglingSongAddsItToFavourites() {
+        let viewModel = SongVM(delegate: networkManager())
+        let song = makeSong(id: 1)
+
+        viewModel.toggleFavourite(song)
+
+        XCTAssertTrue(viewModel.isFavourite(song))
+        XCTAssertEqual(viewModel.favouriteSongs.map(\.id), [song.id])
+    }
+
+    @MainActor
+    func testTogglingFavouriteSongRemovesOnlyThatSong() {
+        let viewModel = SongVM(delegate: networkManager())
+        let firstSong = makeSong(id: 1)
+        let secondSong = makeSong(id: 2)
+
+        viewModel.toggleFavourite(firstSong)
+        viewModel.toggleFavourite(secondSong)
+        viewModel.toggleFavourite(firstSong)
+
+        XCTAssertFalse(viewModel.isFavourite(firstSong))
+        XCTAssertTrue(viewModel.isFavourite(secondSong))
+        XCTAssertEqual(viewModel.favouriteSongs.map(\.id), [secondSong.id])
+    }
+
+    private func makeSong(id: Int) -> Song {
+        Song(id: id, title: "Song \(id)", url: "", thumbnailUrl: "")
+    }
+    
+
     func testPerformanceExample() throws {
         // This is an example of a performance test case.
         self.measure {

@@ -33,7 +33,12 @@ struct AppBackground: View {
 struct ContentView: View {
     @State private var selectedTab:AppTab = .home
     @State private var searchString:String = ""
-    @StateObject private var VMObj = SongVM()
+    @StateObject private var VMObj:SongVM
+    
+    init(delegate:apiCalling) {
+        
+        _VMObj = StateObject(wrappedValue: SongVM(delegate: delegate))
+    }
     
     var body: some View {
         ZStack {
@@ -60,13 +65,16 @@ struct ContentView: View {
                     
                 }
             }
+            .task {
+                VMObj.getAllData()
+            }
         }
         .preferredColorScheme(.light)
     }
     
     private var manualTab:some View {
         TabView(selection: $selectedTab){
-            HomeView()
+            HomeView(vmObj: VMObj)
                 .tabItem {
                     Label("Home", systemImage: "house")
                 }
@@ -87,11 +95,8 @@ struct ContentView: View {
             
             
             FavouriteView(vmObj: VMObj)
-                .task {
-                    VMObj.getAllData()
-                }
                 .tabItem {
-                    Label("Settings", systemImage: "gear")
+                    Label("Favourites", systemImage: "heart")
                 }
                 .tag(AppTab.Favourites)
         }
@@ -100,6 +105,6 @@ struct ContentView: View {
 }
 
 #Preview {
-    ContentView()
+    ContentView(delegate: networkManager())
 }
 
